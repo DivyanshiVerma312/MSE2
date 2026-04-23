@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: backend
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: MONGO_URI
+        scope: backend
+      - key: JWT_SECRET
+        scope: backend
+
+  - type: static
+    name: frontend
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    routes:
+      - path: "/*"
+        handler: index.html
